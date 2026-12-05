@@ -1958,7 +1958,7 @@
       "LANDING"
     ],
     "trigger": "PASSIVE",
-    "condition": "MOVE ON TILE"
+    "condition": "LAND"
   },
   {
     "name": "Survivor's Gambit",
