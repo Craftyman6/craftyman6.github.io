@@ -948,7 +948,8 @@
     "cost": 8,
     "rarity": "COMMON",
     "focus": [
-      "MONEY"
+      "MONEY",
+      "CHANCE"
     ],
     "trigger": "GIVE MONEY",
     "condition": "ONCE A GAME"
