@@ -1966,8 +1966,7 @@
     "cost": 6,
     "rarity": "COMMON",
     "focus": [
-      "MONEY",
-      "SACRIFICE"
+      "MONEY"
     ],
     "trigger": "GIVE MONEY",
     "condition": "ONCE A GAME"
