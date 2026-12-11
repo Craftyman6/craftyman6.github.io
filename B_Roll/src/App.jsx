@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import Bio from './Bio.jsx'
 import EpisodeCard from './EpisodeCard.jsx'
 import episodes from './episodes.json'
+import bios from './bios.json'
 import './App.css'
 
 const options = {
@@ -61,21 +62,13 @@ function App() {
       <header>
         Enjoy cinema? Love media critique? Hate larping Letterboxd reviewers? These three cinephiles have you covered. B Roll is a YouTube podcast hosted by three film lovers talking about their favorite movie. Each episode centers around a film that one of the hosts reccomends. They discuss their thoughts, ratings, and even a special "Who Hated It" segment, in which they each find poor reviews on Letterboxd and decide whether they have the right take or deserve to be executed. Scroll below to find information on the hosts, episodes, movies and more!
       </header>
-      <Bio
-        key = "Tommy"
-        name = "Tommy Stanton Jr."
-        desc = "Creator of the podcast, Tommy is the 'wildcard' film reccomender, bringing a wide veriety of film reccomendations. He's been a YouTube content creator for over 5 years, and creates films with T&B Pictures."
-      />
-      <Bio
-        key = "Dutch"
-        name = "Dutch Kent"
-        desc = "Avid film critic, Dutch is an enjoyer of slow cinema and foreign films. He cares greatly for the quality of a film project, never afraid to gas or clown what he deems good or bad. He currently creates and reviews films on Y&Y Films."
-      />
-      <Bio
-        key = "Blake"
-        name = "Blake Morgan"
-        desc = "Loveable asshole, Blake has a decent veriety in films tastes, with a particular interest in Westerns. He's a longtime film partner of Tommy's, and works alingside him with T&B Pictures"
-      />
+      <div id="bio-list">
+        {bios.map((bio) => {
+          return (
+            <Bio name={bio.name} desc={bio.desc} key={bio.name}/>
+          )
+        })}
+      </div>
       <div id="guess-list">
         {allEpisodes.map((episode) => {
           return (
