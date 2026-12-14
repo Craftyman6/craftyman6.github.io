@@ -1,6 +1,20 @@
 [
   {
     "tmdbID": 567,
-    "number": 1
+    "number": 1,
+    "ratings": [
+      {
+        "author": "Tommy",
+        "stars": 5
+      },
+      {
+        "author": "Dutch",
+        "stars": 2.5
+      },
+      {
+        "author": "Blake",
+        "stars": 0.5
+      }
+    ]
   }
 ]

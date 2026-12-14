@@ -1,0 +1,15 @@
+.rating {
+
+}
+
+.star-list {
+    min-width: 125px;
+    display: flex;
+    justify-content: start;
+
+}
+
+.star {
+    max-width: 25px;
+    max-height: 25px;
+}

@@ -16,14 +16,10 @@ let base_url = "";
 let file_size = "";
 const POSTER_SIZE = 2;
 
-fetch('https://api.themoviedb.org/3/configuration', options)
-  .then(res => res.json())
-  .then(res => console.log(res))
-  .catch(err => console.error(err));
-
 class Episode {
   constructor(episode, tmdbRes) {
     this.number = episode.number;
+    this.ratings = episode.ratings;
     this.title = tmdbRes.title;
     this.year = tmdbRes.release_date.substring(0, 4);
     this.imgURL = base_url + file_size + tmdbRes.poster_path;
@@ -43,7 +39,6 @@ function App() {
             .then(res => res.json())
             .then(res => {return res;})
             .catch(err => console.error(err));
-          console.log(tmdbConfigRes);
           base_url = tmdbConfigRes.images.secure_base_url;
           file_size = tmdbConfigRes.images.poster_sizes[POSTER_SIZE];
         }
