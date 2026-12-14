@@ -329,7 +329,8 @@
     "rarity": "COMMON",
     "focus": [
       "PROMOTION",
-      "CHANCE"
+      "CHANCE",
+      "PAWN"
     ],
     "trigger": "GIVE PIECE",
     "condition": "MODIFY PIECE"
