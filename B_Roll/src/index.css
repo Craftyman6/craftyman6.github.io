@@ -69,7 +69,6 @@ body {
   max-width: 100%;
   margin: 0 auto;
   text-align: center;
-  border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -109,10 +108,15 @@ h3 {
   margin: 0;
 }
 
+section {
+  margin: 50px 0 50px 0;
+}
+
 #episode-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
+  row-gap: 3rem;
+  column-gap: 1rem;
 }
 
 @media (max-width: 700px) {

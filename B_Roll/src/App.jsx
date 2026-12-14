@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react'
 import Bio from './Bio.jsx'
+import NextUp from './NextUp.jsx'
 import EpisodeCard from './EpisodeCard.jsx'
 import episodes from './episodes.json'
+import nextUp from './nextUp.json'
 import bios from './bios.json'
-import './App.css'
 
 const options = {
   method: 'GET',
@@ -29,32 +30,52 @@ class Episode {
 
 function App() {
   const [allEpisodes, setAllEpisodes] = useState([]);
+  const [nextUpMovie, setNextUpMovie] = useState(null);
 
   // On page load, query TMDB for film information and create the episode cards
   useEffect(() => {
     let isActive = true;
 
-    episodes.slice().reverse().forEach((episode) => {
-      async function fetchFromTMDB() {
-        // Initialize img url parameters if haven't already
-        if (base_url == "" || file_size == "") {
-          const tmdbConfigRes = await fetch('https://api.themoviedb.org/3/configuration', options)
-            .then(res => res.json())
-            .then(res => {return res;})
-            .catch(err => console.error(err));
-          base_url = tmdbConfigRes.images.secure_base_url;
-          file_size = tmdbConfigRes.images.poster_sizes[POSTER_SIZE];
-        }
-        const tmdbRes = await fetch(`https://api.themoviedb.org/3/movie/${episode.tmdbID}?language=en-US`, options)
+    async function fetchNextUpFromTMDB() {
+      let tmdbConfigRes = undefined;
+      while (tmdbConfigRes == undefined) {
+        tmdbConfigRes = await fetch('https://api.themoviedb.org/3/configuration', options)
           .then(res => res.json())
-          .then(res => {return res; })
+          .then(res => {return res;})
           .catch(err => console.error(err));
-        if (isActive) {
-          setAllEpisodes(previousEpisodes => [...previousEpisodes, new Episode(episode, tmdbRes)]);
-        }
       }
-      fetchFromTMDB();
-    });
+      base_url = tmdbConfigRes.images.secure_base_url;
+      file_size = tmdbConfigRes.images.poster_sizes[POSTER_SIZE];
+
+      const tmdbRes = await fetch(`https://api.themoviedb.org/3/movie/${nextUp.tmdbID}?language=en-US`, options)
+        .then(res => res.json())
+        .then(res => {return res; })
+        .catch(err => console.error(err));
+
+      setNextUpMovie({
+        title: tmdbRes.title,
+        year: tmdbRes.release_date.substring(0, 4),
+        imgURL: base_url + file_size + tmdbRes.poster_path,
+        overview: tmdbRes.overview
+      });
+    }
+    async function fetchEpisodesFromTMDB() {
+      await fetchNextUpFromTMDB();
+
+      const fetchedEpisodes = await Promise.all(
+        episodes.slice().reverse().map(async (episode) => {
+          const tmdbRes = await fetch(`https://api.themoviedb.org/3/movie/${episode.tmdbID}?language=en-US`, options)
+            .then(res => res.json())
+            .then(res => {return res; })
+            .catch(err => console.error(err));
+          return new Episode(episode, tmdbRes);
+        })
+      );
+      if (isActive) {
+        setAllEpisodes(fetchedEpisodes);
+      }
+    }
+    fetchEpisodesFromTMDB();
 
     return () => {
       isActive = false;
@@ -73,13 +94,14 @@ function App() {
           )
         })}
       </div>
-      <div id="episode-list">
+      <NextUp nextUpMovie={nextUpMovie} nextUpData={nextUp}/>
+      <section id="episode-list">
         {allEpisodes.map((episode, index) => {
           return (
             <EpisodeCard episode={episode} key={index}/>
           )
         })}
-      </div>
+      </section>
     </>
   )
 }
