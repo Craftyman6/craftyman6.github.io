@@ -65,11 +65,11 @@ function App() {
       <div id="bio-list">
         {bios.map((bio) => {
           return (
-            <Bio name={bio.name} desc={bio.desc} key={bio.name}/>
+            <Bio bio={bio} key={bio.name}/>
           )
         })}
       </div>
-      <div id="guess-list">
+      <div id="episode-list">
         {allEpisodes.map((episode) => {
           return (
             <EpisodeCard episode={episode} key={episode.number}/>
