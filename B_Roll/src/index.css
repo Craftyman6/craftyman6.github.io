@@ -19,10 +19,13 @@
   color-scheme: light dark;
   color: var(--text);
   background: var(--bg);
+  background-position: 100px 50px;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  background-image: url("./assets/B_Roll-bg-light.jpeg");
 
   a {
     color: var(--text-h);
@@ -44,13 +47,15 @@
     --text: #9ca3af;
     --text-h: #f3f4f6;
     --bg: #16171d;
-    --border: #2e303a;
+    --border: #4b4c55;
     --box-shadow: black;
     --code-bg: #1f2028;
     --accent: #c084fc;
     --accent-bg: rgba(192, 132, 252, 0.15);
     --accent-border: rgba(192, 132, 252, 0.5);
     --social-bg: rgba(47, 48, 58, 0.5);
+
+    background-image: url("./assets/B_Roll-bg-dark.jpeg");
   }
 
   .button-icon, .star {
@@ -110,6 +115,11 @@ section {
   margin: 50px 0 50px 0;
 }
 
+#b-roll-img {
+  max-width: 300px;
+  margin: auto;
+}
+
 #episode-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -124,12 +134,16 @@ section {
   border-radius: 30px;
   box-shadow: 0 0 15px var(--box-shadow);
   border-color: var(--border);
+  background-color: var(--bg);
   padding: 20px;
+  margin-left: 1rem;
+  margin-right: 1rem;
 }
 
 header {
   border-top: none;
   border-radius: 0 0 30px 30px;
+  filter: drop-shadow(0 0 15px var(--box-shadow));
 }
 
 @media (max-width: 700px) {

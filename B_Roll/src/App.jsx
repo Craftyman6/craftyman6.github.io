@@ -5,6 +5,8 @@ import EpisodeCard from './EpisodeCard.jsx'
 import episodes from './episodes.json'
 import nextUp from './nextUp.json'
 import bios from './bios.json'
+import BRollLight from './assets/B_Roll-light.png'
+import BRollDark from './assets/B_Roll-dark.png'
 
 const options = {
   method: 'GET',
@@ -85,7 +87,8 @@ function App() {
   return (
     <>
       <header>
-        Enjoy cinema? Love media critique? Hate larping Letterboxd reviewers? These three cinephiles have you covered. B Roll is a YouTube podcast hosted by three film lovers talking about their favorite movie. Each episode centers around a film that one of the hosts reccomends. They discuss their thoughts, ratings, and even a special "Who Hated It" segment, in which they each find poor reviews on Letterboxd and decide whether they have the right take or deserve to be executed. Scroll below to find information on the hosts, episodes, movies and more!
+        <img src={window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? BRollDark : BRollLight} id="b-roll-img" alt="B Roll"/>
+        <p>Enjoy cinema? Love media critique? Hate larping Letterboxd reviewers? These three cinephiles have you covered. B Roll is a YouTube podcast hosted by three film lovers talking about their favorite movie. Each episode centers around a film that one of the hosts reccomends. They discuss their thoughts, ratings, and even a special "Who Hated It" segment, in which they each find poor reviews on Letterboxd and decide whether they have the right take or deserve to be executed. Scroll below to find information on the hosts, episodes, movies and more!</p>
       </header>
       <div id="bio-list">
         {bios.map((bio, index) => {
