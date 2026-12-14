@@ -1,3 +1,4 @@
+import Link from "./Link.jsx";
 import Rating from "./Rating.jsx";
 import "./EpisodeCard.css";
 
@@ -7,10 +8,17 @@ const EpisodeCard = ({episode}) => {
         <h3>Episode {episode.number}:</h3>
         <h2>{episode.title} ({episode.year})</h2>
         <img src={episode.imgURL}></img>
-        <div className="rating-list">
-          {episode.ratings.map((rating) => {
+        <div id="link-list">
+          {episode.links.map((link, index) => {
             return (
-              <Rating rating={rating} key={rating.author}/>
+              <Link link={link} key={index}/>
+            )
+          })}
+        </div>
+        <div className="rating-list">
+          {episode.ratings.map((rating, index) => {
+            return (
+              <Rating rating={rating} key={index}/>
             )
           })}
         </div>

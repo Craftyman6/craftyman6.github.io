@@ -19,6 +19,7 @@ const POSTER_SIZE = 2;
 class Episode {
   constructor(episode, tmdbRes) {
     this.number = episode.number;
+    this.links = episode.links;
     this.ratings = episode.ratings;
     this.title = tmdbRes.title;
     this.year = tmdbRes.release_date.substring(0, 4);
@@ -31,7 +32,9 @@ function App() {
 
   // On page load, query TMDB for film information and create the episode cards
   useEffect(() => {
-    episodes.forEach((episode) => {
+    let isActive = true;
+
+    episodes.slice().reverse().forEach((episode) => {
       async function fetchFromTMDB() {
         // Initialize img url parameters if haven't already
         if (base_url == "" || file_size == "") {
@@ -46,10 +49,16 @@ function App() {
           .then(res => res.json())
           .then(res => {return res; })
           .catch(err => console.error(err));
-        setAllEpisodes([new Episode(episode, tmdbRes), ...allEpisodes]);
+        if (isActive) {
+          setAllEpisodes(previousEpisodes => [...previousEpisodes, new Episode(episode, tmdbRes)]);
+        }
       }
       fetchFromTMDB();
     });
+
+    return () => {
+      isActive = false;
+    };
   }, []);
 
   return (
@@ -58,16 +67,16 @@ function App() {
         Enjoy cinema? Love media critique? Hate larping Letterboxd reviewers? These three cinephiles have you covered. B Roll is a YouTube podcast hosted by three film lovers talking about their favorite movie. Each episode centers around a film that one of the hosts reccomends. They discuss their thoughts, ratings, and even a special "Who Hated It" segment, in which they each find poor reviews on Letterboxd and decide whether they have the right take or deserve to be executed. Scroll below to find information on the hosts, episodes, movies and more!
       </header>
       <div id="bio-list">
-        {bios.map((bio) => {
+        {bios.map((bio, index) => {
           return (
-            <Bio bio={bio} key={bio.name}/>
+            <Bio bio={bio} key={index}/>
           )
         })}
       </div>
       <div id="episode-list">
-        {allEpisodes.map((episode) => {
+        {allEpisodes.map((episode, index) => {
           return (
-            <EpisodeCard episode={episode} key={episode.number}/>
+            <EpisodeCard episode={episode} key={index}/>
           )
         })}
       </div>

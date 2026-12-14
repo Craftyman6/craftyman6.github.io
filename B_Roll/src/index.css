@@ -25,8 +25,14 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
+  a {
+    color: var(--text-h);
+  }
   a:visited {
     color: var(--text-h);
+  }
+  a:hover {
+    color: var(--accent);
   }
 
   @media (max-width: 1024px) {
@@ -103,17 +109,14 @@ h3 {
   margin: 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+#episode-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+@media (max-width: 700px) {
+  #episode-list {
+    grid-template-columns: 1fr;
+  }
 }
