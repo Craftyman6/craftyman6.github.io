@@ -118,6 +118,7 @@ section {
 #b-roll-img {
   max-width: 300px;
   margin: auto;
+  filter: drop-shadow(0 0 15px var(--box-shadow));
 }
 
 #episode-list {
@@ -128,7 +129,7 @@ section {
   padding: 1rem;
 }
 
-.episode, .next-up, .host-bio, header {
+.episode, .next-up, .host-bio, header, footer {
   border-width: 1px;
   border-style: solid;
   border-radius: 30px;
@@ -143,7 +144,14 @@ section {
 header {
   border-top: none;
   border-radius: 0 0 30px 30px;
-  filter: drop-shadow(0 0 15px var(--box-shadow));
+}
+
+footer {
+  border-bottom: none;
+  border-radius: 30px 30px 0 0;
+  p {
+    margin-bottom: 1rem;
+  }
 }
 
 @media (max-width: 700px) {

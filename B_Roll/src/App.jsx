@@ -88,7 +88,7 @@ function App() {
     <>
       <header>
         <img src={window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? BRollDark : BRollLight} id="b-roll-img" alt="B Roll"/>
-        <p>Enjoy cinema? Love media critique? Hate larping Letterboxd reviewers? These three cinephiles have you covered. B Roll is a YouTube podcast hosted by three film lovers talking about their favorite movie. Each episode centers around a film that one of the hosts reccomends. They discuss their thoughts, ratings, and even a special "Who Hated It" segment, in which they each find poor reviews on Letterboxd and decide whether they have the right take or deserve to be executed. Scroll below to find information on the hosts, episodes, movies and more!</p>
+        <p>Enjoy cinema? Love media critique? Hate larping Letterboxd reviewers? These three cinephiles have you covered. B Roll is a YouTube podcast hosted by three film lovers talking about movies, storytelling, and their nerdy lives. Each episode centers around a film that one of the hosts reccomends. They discuss their thoughts, ratings, and even a special "Who Hated It" segment. This involves finding poor reviews on Letterboxd and deciding whether they have the right take, or deserve to be executed. Scroll below to find information on the hosts, episodes, movies and more!</p>
       </header>
       <div id="bio-list">
         {bios.map((bio, index) => {
@@ -105,6 +105,11 @@ function App() {
           )
         })}
       </section>
+      <footer>
+        <h2>Outdated information?</h2>
+        <p>Checks out. All episode and rating information is manually entered by the site owner. As much as I'd love to use Letterboxd's API to automatically pull reviews, their API is closed source (plus Blake's lazy ass doesn't update his ratings there anyways). Movie details, such as images, titles, years, and descriptions are automatically pulled from the TMDB API.</p>
+        <p>If you've found a discrepency or missing episode, let me know! You can contact me by discord (craftymint6) or by email (schaffner.colindavid@gmail.com).</p>
+      </footer>
     </>
   )
 }
