@@ -1,0 +1,9 @@
+.episode {
+  padding: 10px 0 20px;
+}
+
+.rating-list {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}

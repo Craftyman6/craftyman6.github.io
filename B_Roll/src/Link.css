@@ -1,0 +1,21 @@
+.link {
+  display: flex;
+  justify-content: center;
+}
+
+@media (prefers-color-scheme: dark) {
+  .link-img {
+    filter: invert(1);
+  }
+}
+
+.link-img {
+  max-width: 30px;
+}
+
+a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+}

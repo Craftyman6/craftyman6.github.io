@@ -1,5 +1,4 @@
-# Deploy the Gambordle Vite app to /Gambordle/ on GitHub Pages.
-name: Deploy Gambordle to GitHub Pages
+name: Deploy Kit Study, Gambordle, and B Roll to GitHub Pages
 
 on:
   push:
@@ -24,24 +23,38 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Set up Node
+      - name: Set up Node (Gambordle)
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
           node-version: lts/*
           cache: npm
           cache-dependency-path: Gambordle/package-lock.json
-      - name: Install dependencies
+      - name: Set up Node (B Roll)
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: B_Roll/package-lock.json
+      - name: Install dependencies (Gambordle)
         run: npm ci
         working-directory: Gambordle
-      - name: Build
+      - name: Install dependencies (B Roll)
+        run: npm ci
+        working-directory: B_Roll
+      - name: Build (Gambordle)
         run: npm run build
         working-directory: Gambordle
+      - name: Build (B Roll)
+        run: npm run build
+        working-directory: B_Roll
       - name: Setup Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - name: Stage sites
         run: |
           mkdir -p _site/Gambordle
           cp -R Gambordle/dist/. _site/Gambordle/
+          mkdir -p _site/B_Roll
+          cp -R B_Roll/dist/. _site/B_Roll/
           mkdir -p "_site/Kit Study"
           cp -R "Kit Study/." "_site/Kit Study/"
       - name: Upload artifact
