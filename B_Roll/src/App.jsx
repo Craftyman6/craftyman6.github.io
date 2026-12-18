@@ -88,7 +88,7 @@ function App() {
     <>
       <header>
         <img src={window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? BRollDark : BRollLight} id="b-roll-img" alt="B Roll"/>
-        <p>Enjoy cinema? Love media critique? Hate larping Letterboxd reviewers? These three cinephiles have you covered. B Roll is a YouTube podcast hosted by three film lovers talking about movies, storytelling, and their nerdy lives. Each episode centers around a film that one of the hosts reccomends. They discuss their thoughts, ratings, and even a special "Who Hated It" segment. This involves finding poor reviews on Letterboxd and deciding whether they have the right take, or deserve to be executed. Scroll below to find information on the hosts, episodes, movies and more!</p>
+        <p>Enjoy cinema? Love media critique? Hate larping Letterboxd reviewers? These three cinephiles have you covered. B Roll is a YouTube podcast hosted by three film lovers talking about movies, storytelling, and their nerdy lives. Each episode centers around a film that one of the hosts reccomends. They discuss their thoughts, ratings, and even a special "Who Hated It" segment involving finding poor reviews on Letterboxd and deciding whether they have the right take, or deserve to be executed. Scroll below to find information on the hosts, episodes, movies and more!</p>
       </header>
       <div id="bio-list">
         {bios.map((bio, index) => {
