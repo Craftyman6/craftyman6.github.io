@@ -115,10 +115,11 @@
     "rarity": "RARE",
     "focus": [
       "ROOK",
-      "PROTECTIVE"
+      "PROTECTIVE",
+      "CAPTURE"
     ],
     "trigger": "MODIFY PIECE",
-    "condition": "TAKE TURN"
+    "condition": "CAPTURE"
   },
   {
     "name": "Baron's Gambit",
