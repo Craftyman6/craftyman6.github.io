@@ -7,6 +7,7 @@ import nextUp from './nextUp.json'
 import bios from './bios.json'
 import BRollLight from './assets/B_Roll-light.png'
 import BRollDark from './assets/B_Roll-dark.png'
+import {motion} from 'motion/react'
 
 const options = {
   method: 'GET',
@@ -18,6 +19,7 @@ const options = {
 let base_url = "";
 let file_size = "";
 const POSTER_SIZE = 2;
+const SORT_METHODS = ["episode", "overall", "tommy", "dutch", "blake"];
 
 class Episode {
   constructor(episode, tmdbRes) {
@@ -32,6 +34,8 @@ class Episode {
 
 function App() {
   const [allEpisodes, setAllEpisodes] = useState([]);
+  const [sortedEpisodes, setSortedEpisodes] = useState([]);
+  const [sortMethod, setSortMethod] = useState("episode");
   const [nextUpMovie, setNextUpMovie] = useState(null);
 
   // On page load, query TMDB for film information and create the episode cards
@@ -75,6 +79,7 @@ function App() {
       );
       if (isActive) {
         setAllEpisodes(fetchedEpisodes);
+        setSortedEpisodes(fetchedEpisodes);
       }
     }
     fetchEpisodesFromTMDB();
@@ -83,6 +88,40 @@ function App() {
       isActive = false;
     };
   }, []);
+
+  useEffect(() => {
+    SORT_METHODS.forEach((method) => {
+      const button = document.getElementById(method+"-button")
+      button.className="";
+      button.disabled=false;
+    });
+    const button = document.getElementById(sortMethod+"-button");
+    button.className="selected";
+    button.disabled=true;
+    switch(sortMethod) {
+      case "episode":
+        setSortedEpisodes(allEpisodes);
+        break;
+      case "overall":
+        const getAverageRating = episode =>
+          (episode.ratings.map((rating) => rating.stars).reduce((a, b) => a + b) / episode.ratings.length) ?? 0;
+        setSortedEpisodes(
+          [...allEpisodes].sort((a, b) => getAverageRating(b) - getAverageRating(a))
+        );
+        break;
+      case "tommy":
+      case "dutch":
+      case "blake":
+        const capitalizedName = sortMethod.charAt(0).toUpperCase() + sortMethod.slice(1);
+        const getStars = episode =>
+          episode.ratings.find(({ author }) => author === capitalizedName)?.stars ?? 0;
+        console.log(`Sorting by ${capitalizedName}'s ratings.`);
+        setSortedEpisodes(
+          [...allEpisodes].sort((a, b) => getStars(b) - getStars(a))
+        );
+        break;
+    }
+  }, [sortMethod])
 
   return (
     <>
@@ -98,10 +137,23 @@ function App() {
         })}
       </div>
       <NextUp nextUpMovie={nextUpMovie} nextUpData={nextUp}/>
+      <motion.section id="sort-section"
+      initial={{ opacity: 0, scale: 0.5 }}
+      whileInView={{ opacity: 1, scale: 1}}
+      viewport={{ amount: 0.2, once: true }}>
+        <h2>Episodes</h2>
+        <div id="sort-buttons">
+          <button id="episode-button" onClick={() => setSortMethod("episode")} className="selected">Episode</button>
+          <button id="overall-button" onClick={() => setSortMethod("overall")}>Overall rating</button>
+          <button id="tommy-button" onClick={() => setSortMethod("tommy")}>Tommy's rating</button>
+          <button id="dutch-button" onClick={() => setSortMethod("dutch")}>Dutch's rating</button>
+          <button id="blake-button" onClick={() => setSortMethod("blake")}>Blake's rating</button>
+        </div>
+      </motion.section>
       <section id="episode-list">
-        {allEpisodes.map((episode, index) => {
+        {sortedEpisodes.map((episode) => {
           return (
-            <EpisodeCard episode={episode} key={index}/>
+            <EpisodeCard episode={episode} key={`${sortMethod}-${episode.number}`}/>
           )
         })}
       </section>
