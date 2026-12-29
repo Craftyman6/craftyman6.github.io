@@ -142,6 +142,7 @@ button {
   background-color: var(--bg);
   box-shadow: 0 0 15px var(--box-shadow);
   padding: 0.25rem;
+  cursor: pointer;
 }
 
 button:hover {
@@ -152,6 +153,7 @@ button.selected {
   background-color: var(--btn-highlight);
   color: var(--text-h);
   box-shadow: 0 0 0;
+  cursor: auto;
 }
 
 #episode-list {
